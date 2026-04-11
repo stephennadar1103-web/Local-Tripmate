@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Date Picker & Contact Us</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            background-color: #f4f4f4;
+        }
+        .container {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+        input, button, textarea {
+            margin: 10px;
+            padding: 10px;
+            width: 250px;
+        }
+        button {
+            background-color: #007BFF;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        textarea {
+            resize: vertical;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h2>Select Dates</h2>
+    <label for="start-date">Start Date:</label>
+    <input type="date" id="start-date" required>
+    <br>
+    <label for="end-date">End Date:</label>
+    <input type="date" id="end-date" required>
+    <br>
+    <h2>Contact Us</h2>
+    <label for="email">Email:</label>
+    <input type="email" id="email" placeholder="Enter your email" required>
+    <br>
+    <label for="message">Message:</label>
+    <textarea id="message" rows="4" placeholder="Your message..." required></textarea>
+    <br>
+    <!-- Transaction ID -->
+    <label for="transaction-id">Transaction ID:</label>
+    <input type="text" id="transaction-id" placeholder="Enter Transaction ID" required>
+    <br>
+    <button type="submit" id="submit-btn">Send</button>
+</div>
+<!-- Firebase Integration -->
+<script type="module">
+    // Import Firebase functions
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.4.0/firebase-app.js";
+    import { getAnalytics } from "https://www.gstatic.com/firebasejs/11.4.0/firebase-analytics.js";
+    import { getFirestore, collection, addDoc } from "https://www.gstatic.com/firebasejs/11.4.0/firebase-firestore.js";
+    // Firebase Configuration
+    const firebaseConfig = {
+        apiKey: "AIzaSyCUOlg4ynp46MYQ0Iy8iXJwaphrpmNo3X4",
+        authDomain: "localtripmat.firebaseapp.com",
+        projectId: "localtripmat",
+        storageBucket: "localtripmat.firebasestorage.app",
+        messagingSenderId: "1045094081202",
+        appId: "1:1045094081202:web:3cfea29a9a2c82d9b31fab",
+        measurementId: "G-2JY0GZMHXQ"
+    };
+    // Initialize Firebase
+    const app = initializeApp(firebaseConfig);
+    const analytics = getAnalytics(app);
+    const db = getFirestore(app);
+    // Form Submission
+    document.getElementById('submit-btn').addEventListener('click', async () => {
+        const email = document.getElementById('email').value;
+        const message = document.getElementById('message').value;
+        const startDate = document.getElementById('start-date').value;
+        const endDate = document.getElementById('end-date').value;
+        const transactionId = document.getElementById('transaction-id').value;
+        // Validation
+        if (!email || !message || !startDate || !endDate || !transactionId) {
+            alert('Please fill in all fields.');
+            return;
+        }
+        try {
+            console.log('Attempting to add document to Firestore...');   
+            // Add document to Firestore
+            const docRef = await addDoc(collection(db, "contactMessages"), {
+                email: email,
+                message: message,
+                startDate: startDate,
+                endDate: endDate,
+                transactionId: transactionId,
+                timestamp: new Date()
+            });
+            console.log('Document written with ID: ', docRef.id);
+            alert('Message and Transaction ID sent successfully!');
+            // Clear the form fields
+            document.getElementById('email').value = '';
+            document.getElementById('message').value = '';
+            document.getElementById('start-date').value = '';
+            document.getElementById('end-date').value = '';
+            document.getElementById('transaction-id').value = '';
+            // Redirect to index.html after successful submission
+            window.location.href = "review.html";
+        } catch (e) {
+            console.error("Error adding document: ", e);
+            alert('Error sending message. Please try again.');
+        }
+    });
+</script>
+</body>
+</html>
