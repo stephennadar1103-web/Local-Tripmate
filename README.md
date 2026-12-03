@@ -4,7 +4,7 @@ Local Tripmate is a travel and tourism website designed to help users explore di
 
 ## 🌐 Live Demo
 
-[Visit Local Tripmate](https://local-tripmate-tfx4.vercel.app/)
+[Visit Local Tripmate](https://local-tripmate-rnyp.vercel.app/)
 
 ## ✨ Features
 
@@ -36,7 +36,7 @@ Project: Local Tripmate – Travel & Tourism Website
 
 ## 🔗 Project Link
 
-https://local-tripmate-tfx4.vercel.app/
+https://local-tripmate-rnyp.vercel.app/
 
 ## 🚀 Future Enhancements
 
